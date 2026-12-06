@@ -1,0 +1,23 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: simple-notes
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: simple-notes
+  template:
+    metadata:
+      labels:
+        app: simple-notes
+    spec:
+      containers:
+        - name: simple-notes
+          image: sidahmed2323/simple-notes-api:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: PORT
+              value: "3000"
