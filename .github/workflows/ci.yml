@@ -33,3 +33,16 @@ jobs:
           context: .
           push: ${{ github.event_name != 'pull_request' }}
           tags: sidahmed2323/simple-notes-api:latest
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Simulate Deployment
+        run: |
+          echo "Simulating deployment to Kubernetes..."
+          echo "kubectl apply -f k8s/deployment.yaml"
+          echo "kubectl apply -f k8s/service.yaml"
+          echo "kubectl rollout status deployment/simple-notes"
